@@ -1,45 +1,33 @@
-# Getting Started
-
-## Install with Nix
-
-```sh
+#+TITLE: Getting Started
+* Install with Nix
+#+begin_src sh
 nix build github:nerima-lisp/cl-host-kit
-```
+#+end_src
 
-To pin it as a flake input, pull the source only (`flake = false`) and pin to a
-release tag rather than the default branch.
+To pin it as a flake input, pull the source only (~flake = false~) and pin to a release tag rather than the default branch.
 
-```nix
+#+begin_src nix
 inputs.cl-host-kit = {
   url = "github:nerima-lisp/cl-host-kit/v0.3.1";
   flake = false;
 };
-```
+#+end_src
 
-## Install with ASDF
-
+* Install with ASDF
 Put the repository somewhere ASDF can find it and load it:
 
-```lisp
+#+begin_src lisp
 (asdf:load-system "cl-host-kit")
-```
+#+end_src
 
-## Dependencies
+* Dependencies
+The main =cl-host-kit= system depends on nothing outside of SBCL's own =sb-posix= contrib, which is not a separate library to install — it ships with SBCL itself. The =cl-host-kit/test= system additionally depends on [[https://github.com/nerima-lisp/cl-weave][=cl-weave=]], the org's test framework; that dependency does not affect the shipped library.
 
-The main `cl-host-kit` system depends on nothing outside of SBCL's own
-`sb-posix` contrib, which is not a separate library to install — it ships
-with SBCL itself. The `cl-host-kit/test` system additionally depends on
-[`cl-weave`](https://github.com/nerima-lisp/cl-weave), the org's test
-framework; that dependency does not affect the shipped library.
+* Supported implementation
+SBCL only. The system depends directly on SBCL's bundled =sb-posix= contrib, and is not loadable on other Common Lisp implementations.
 
-## Supported implementation
-
-SBCL only. The system depends directly on SBCL's bundled `sb-posix` contrib,
-and is not loadable on other Common Lisp implementations.
-
-## A tour of the surface
-
-```lisp
+* A tour of the surface
+#+begin_src lisp
 (asdf:load-system "cl-host-kit")
 
 ;; Environment variables.
@@ -68,18 +56,18 @@ and is not loadable on other Common Lisp implementations.
 (host-kit:parent-directory-pathname "/foo/bar/")       ; => #P"/foo/"
 
 ;; Filesystem.
-(host-kit:file-exists-p "README.md")        ; => truename, or NIL
+(host-kit:file-exists-p "README.org")        ; => truename, or NIL
 (host-kit:directory-exists-p "src/")        ; => truename, or NIL
-(host-kit:file-readable-p "README.md")      ; => truename, or NIL
+(host-kit:file-readable-p "README.org")      ; => truename, or NIL
 (host-kit:file-writable-p "state.txt")      ; => truename, or NIL
 (host-kit:file-executable-p "/usr/bin/env") ; => truename, or NIL
 (host-kit:directory-files "src/")           ; => list of file pathnames
 (host-kit:subdirectories ".")               ; => list of directory pathnames
 (host-kit:directory-empty-p "scratch/")     ; => T only when no direct entries exist
-(host-kit:file-metadata "README.md")        ; => read-only kind/size/mode value
+(host-kit:file-metadata "README.org")        ; => read-only kind/size/mode value
 (host-kit:symbolic-link-p "current")         ; => T or NIL
-(host-kit:read-file-string "README.md")     ; => the whole file as a string
-(host-kit:read-file-lines "README.md")      ; => list of lines
+(host-kit:read-file-string "README.org")     ; => the whole file as a string
+(host-kit:read-file-lines "README.org")      ; => list of lines
 (host-kit:ensure-directory-tree "var/cache/app/") ; creates missing parents
 (host-kit:write-file-string "updated" "state.txt") ; atomically replaces target
 (host-kit:write-file-lines '("first" "second") "state.txt") ; atomic text lines
@@ -110,17 +98,12 @@ and is not loadable on other Common Lisp implementations.
 ;; Strings.
 (host-kit:split-string "a,b,,c" :separator ",")  ; => ("a" "b" "" "c")
 (host-kit:string-prefix-p "ab" "abc")             ; => T
-```
+#+end_src
 
-## Handling failures
+* Handling failures
+Most underlying OS failures are reported as =host-operation-failed=, a subtype of =host-kit-error=. Process deadlines, unsuccessful process results, and file lock deadlines have dedicated condition types. Argument validation can also signal ordinary type errors. For a filesystem failure, handle the operation condition directly:
 
-Most underlying OS failures are reported as `host-operation-failed`, a subtype
-of `host-kit-error`. Process deadlines, unsuccessful process results, and file
-lock deadlines have dedicated condition types. Argument validation can also
-signal ordinary type errors. For a filesystem failure, handle the operation
-condition directly:
-
-```lisp
+#+begin_src lisp
 (handler-case
     (host-kit:chdir "/does/not/exist")
   (host-kit:host-operation-failed (condition)
@@ -128,12 +111,9 @@ condition directly:
             (host-kit:host-operation-failed-operation condition)
             (host-kit:host-operation-failed-target condition)
             (host-kit:host-operation-failed-reason condition))))
-```
+#+end_src
 
-## Next steps
-
-- [Why cl-host-kit](guide/why.md) for what this library does not
-  do, and how it relates to `uiop` and `cl-boundary-kit`.
-- [Compatibility with uiop](reference/compatibility.md) for exactly which uiop
-  symbols map to which `host-kit` function.
-- [API Reference](reference/api.md) for the full surface.
+* Next steps
+- [[file:guide/why.org][Why cl-host-kit]] for what this library does not do, and how it relates to =uiop= and =cl-boundary-kit=.
+- [[file:reference/compatibility.org][Compatibility with uiop]] for exactly which uiop symbols map to which =host-kit= function.
+- [[file:reference/api.org][API Reference]] for the full surface.

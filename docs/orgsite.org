@@ -1,0 +1,15 @@
+#+TITLE: cl-host-kit
+#+DESCRIPTION: SBCL-native host-environment toolkit for Common Lisp — pathnames, filesystem, environment variables, and the string helpers that go with them.
+#+SITE_URL: https://nerima-lisp.github.io/cl-host-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-host-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/why.org][Why cl-host-kit]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/compatibility.org][Compatibility with uiop]]
+- Project
+  - [[file:src/project/development.org][Development]]
+  - [[file:src/notes/release-v0.4.0.org][Release Notes]]

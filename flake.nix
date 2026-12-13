@@ -13,7 +13,14 @@
     # cl-weave remains a raw source-tree dependency because the test, coverage,
     # and benchmark entry points use separate source and FASL wiring.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      # Reuse this flake's orgsite input instead of the preset's own pin.
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -28,6 +35,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       treefmt-nix,
       ...
@@ -124,6 +132,7 @@
 
       docs = {
         root = ./docs;
+        orgsite = orgsite;
       };
 
       treefmt = {

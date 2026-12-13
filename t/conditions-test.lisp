@@ -139,7 +139,7 @@
 
 (defun %api-reference-contents ()
   "Read the checked-in API reference from the ASDF system root."
-  (let ((pathname (merge-pathnames "docs/src/reference/api.md"
+  (let ((pathname (merge-pathnames "docs/src/reference/api.org"
                                    (asdf:system-source-directory "cl-host-kit"))))
     (with-open-file (stream pathname :direction :input)
       (let ((contents (make-string (file-length stream))))
@@ -149,7 +149,7 @@
 (defun %api-reference-symbol-mentioned-p (reference symbol)
   "Return true when SYMBOL occurs as a complete API name in REFERENCE."
   (let ((name (string-downcase (symbol-name symbol))))
-    (or (search (concatenate 'string "`" name "`") reference)
+    (or (search (concatenate 'string "=" name "=") reference)
         (loop
           with marker = (concatenate 'string "(" name)
           with limit = (length reference)
